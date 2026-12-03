@@ -1,0 +1,100 @@
+---
+import { decodeSlug, getSeoMeta } from "emdash";
+import { PortableText } from "emdash/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { CONFERENCES_FALLBACK, SITE_DEFAULTS } from "../../data/site";
+import { safeGetConferenceEntry } from "../../utils/emdash";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) {
+  return Astro.rewrite("/404");
+}
+
+const entry = await safeGetConferenceEntry(Astro, slug);
+const fallback = CONFERENCES_FALLBACK.find((item) => item.slug === slug);
+
+if (!entry && !fallback) {
+  return Astro.rewrite("/404");
+}
+
+const title = entry ? entry.data.title : fallback!.title;
+const year = entry ? entry.data.year : fallback!.year;
+const city = entry ? entry.data.city : fallback!.city;
+const dates = entry ? entry.data.dates : fallback!.dates;
+const host = entry ? entry.data.host : fallback!.host;
+const chair = entry ? entry.data.chair : fallback!.chair;
+const registrationStatus = entry
+  ? entry.data.registration_status
+  : fallback!.registrationStatus;
+const summary = entry ? entry.data.summary : fallback!.summary;
+
+const seo = entry
+  ? getSeoMeta(entry, {
+      siteTitle: SITE_DEFAULTS.title,
+      siteUrl: Astro.url.origin,
+      path: Astro.url.pathname.replace(/\/$/, ""),
+    })
+  : null;
+---
+
+<BaseLayout
+  title={seo?.title ?? `${title} – ${SITE_DEFAULTS.title}`}
+  description={seo?.description ?? summary ?? SITE_DEFAULTS.description}
+  canonical={seo?.canonical}
+  content={entry ? { collection: "conferences", id: entry.data.id, slug } : undefined}
+>
+  <section class="page-hero">
+    <div class="container">
+      <a class="back-link" href="/#konferanse">← Tilbake til nettverkskonferanser</a>
+      <span class="eyebrow">Nettverkskonferanse · {year}</span>
+      {entry ? <h1 {...entry.edit.title}>{title}</h1> : <h1>{title}</h1>}
+      {summary && <p class="lead">{summary}</p>}
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container page-layout">
+      <article class="prose">
+        {
+          entry?.data.content && entry.data.content.length > 0 ? (
+            <PortableText value={entry.data.content} />
+          ) : (
+            (fallback?.bodyParagraphs ?? []).map((paragraph) => <p>{paragraph}</p>)
+          )
+        }
+      </article>
+
+      <aside class="conf-card" aria-label="Konferanseinformasjon">
+        <span class="conf-label"><i></i> Praktisk informasjon</span>
+        <h2>{year} · {city}</h2>
+        {dates && <p class="conf-date">{dates}</p>}
+        <div class="conf-facts">
+          {
+            host && (
+              <div class="fact">
+                <span>Vertskap</span>
+                <b>{host}</b>
+              </div>
+            )
+          }
+          {
+            chair && (
+              <div class="fact">
+                <span>Konferanseleder</span>
+                <b>{chair}</b>
+              </div>
+            )
+          }
+          {
+            registrationStatus && (
+              <div class="fact">
+                <span>Program og påmelding</span>
+                <b>{registrationStatus}</b>
+              </div>
+            )
+          }
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

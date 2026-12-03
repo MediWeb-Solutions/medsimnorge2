@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+Astro.response.status = 404;
+---
+
+<BaseLayout title="Siden ble ikke funnet – MedSimNorge">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">404</span>
+      <h1>Siden ble ikke funnet</h1>
+      <p class="lead">
+        Beklager, vi finner ikke siden du leter etter. Den kan være flyttet eller slettet.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/">Til forsiden</a>
+        <a class="btn btn-outline" href="/#konferanse">Se nettverkskonferanser</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

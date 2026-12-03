@@ -1,0 +1,22 @@
+---
+import { HISTORY_MILESTONES } from "../data/site";
+---
+
+<section class="section section--compact audience">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Historie</span>
+      <h2>Fra arbeidsgruppe til nasjonalt nettverk</h2>
+    </div>
+    <div class="timeline">
+      {
+        HISTORY_MILESTONES.map((milestone) => (
+          <div class="milestone">
+            <span class="year-big">{milestone.year}</span>
+            <p>{milestone.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

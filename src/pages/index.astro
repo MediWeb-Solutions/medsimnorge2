@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroSection from "../components/HeroSection.astro";
+import WaveDivider from "../components/WaveDivider.astro";
+import PillarsSection from "../components/PillarsSection.astro";
+import MandateSection from "../components/MandateSection.astro";
+import ConferencesSection from "../components/ConferencesSection.astro";
+import HistorySection from "../components/HistorySection.astro";
+import ContactSection from "../components/ContactSection.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { safeGetConferences } from "../utils/emdash";
+
+const { featured, past } = await safeGetConferences(Astro);
+---
+
+<BaseLayout
+  ctaLabel={`Nettverkskonferansen ${featured.year}`}
+  ctaHref="/#konferanse"
+>
+  <HeroSection conference={featured} />
+  <WaveDivider />
+  <PillarsSection />
+  <MandateSection />
+  <ConferencesSection featured={featured} past={past} />
+  <HistorySection />
+  <ContactSection />
+  <CtaBand conference={featured} />
+</BaseLayout>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260" role="img" aria-label="MedSimNorge">
+  <defs>
+    <linearGradient id="pulseGradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#14B8A6"/>
+      <stop offset="1" stop-color="#0B2545"/>
+    </linearGradient>
+  </defs>
+  <path d="M 22 133 L 46 133 L 66 57 L 94 157 L 122 57 L 142 133 L 166 133"
+        fill="none" stroke="url(#pulseGradient)" stroke-width="14"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="210" y="140" font-family="Segoe UI, Arial, Helvetica, sans-serif"
+        font-size="62" font-weight="700" letter-spacing="-1.5"
+        fill="#0B2545">MedSim<tspan fill="#14B8A6">Norge</tspan></text>
+  <text x="214" y="181" font-family="Segoe UI, Arial, Helvetica, sans-serif"
+        font-size="14" font-weight="600" letter-spacing="3.8"
+        fill="#5B7186">NASJONALT SIMULERINGSNETTVERK</text>
+</svg>

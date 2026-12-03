@@ -1,0 +1,68 @@
+---
+import type { ConferenceItem } from "../data/site";
+
+interface Props {
+  conference: ConferenceItem;
+}
+
+const { conference } = Astro.props;
+const conferenceHref = `/nettverkskonferanser/${conference.slug}`;
+---
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Styringsgruppen for det nasjonale nettverket</span>
+      <h1>Simulering i helsetjenesten – <span>samlet nasjonalt.</span></h1>
+      <p class="lead">
+        MedSimNorge er et uformelt nettverk som kobler sammen alle miljøer som bruker
+        simuleringsbasert læring. Vi legger til rette for erfaringsutveksling, samarbeid og en
+        årlig nettverkskonferanse.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#om-oss">Les om nettverket</a>
+        <a class="btn btn-outline" href="#konferanse">Se konferansen {conference.year}</a>
+      </div>
+      <div class="trust-row">
+        <span><b>Ideelt nettverk</b>, ikke kommersiell aktør</span>
+        <span><b>Fire søyler</b> i styringsgruppen</span>
+        <span><b>Årlig konferanse</b> som rullerer regionalt</span>
+      </div>
+    </div>
+
+    <aside class="conf-card" aria-label="Neste nettverkskonferanse">
+      <span class="conf-label"><i></i> Neste nasjonale samling</span>
+      <h2>{conference.title}</h2>
+      <p class="conf-date">
+        {[conference.dates, conference.city].filter(Boolean).join(" · ")}
+      </p>
+      <div class="conf-facts">
+        {
+          conference.host && (
+            <div class="fact">
+              <span>Vertskap</span>
+              <b>{conference.host}</b>
+            </div>
+          )
+        }
+        {
+          conference.chair && (
+            <div class="fact">
+              <span>Konferanseleder</span>
+              <b>{conference.chair}</b>
+            </div>
+          )
+        }
+        {
+          conference.registrationStatus && (
+            <div class="fact">
+              <span>Program og påmelding</span>
+              <b>{conference.registrationStatus}</b>
+            </div>
+          )
+        }
+      </div>
+      <a class="conf-link" href={conferenceHref}>Les mer om konferansen →</a>
+    </aside>
+  </div>
+</section>

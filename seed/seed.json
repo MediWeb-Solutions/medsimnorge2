@@ -1,0 +1,481 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "MedSimNorge",
+    "description": "Nasjonalt nettverk for simulering i helsetjenesten",
+    "author": "MedSimNorge"
+  },
+  "settings": {
+    "title": "MedSimNorge",
+    "tagline": "Nasjonalt nettverk for simulering i helsetjenesten"
+  },
+  "collections": [
+    {
+      "slug": "pages",
+      "label": "Sider",
+      "labelSingular": "Side",
+      "urlPattern": "/{slug}",
+      "supports": ["drafts", "revisions", "preview", "search", "seo"],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Tittel",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "kicker",
+          "label": "Stikktittel",
+          "type": "string"
+        },
+        {
+          "slug": "lead",
+          "label": "Ingress",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "content",
+          "label": "Innhold",
+          "type": "portableText",
+          "searchable": true
+        }
+      ]
+    },
+    {
+      "slug": "conferences",
+      "label": "Nettverkskonferanser",
+      "labelSingular": "Nettverkskonferanse",
+      "urlPattern": "/nettverkskonferanser/{slug}",
+      "supports": ["drafts", "revisions", "preview", "search", "seo"],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Tittel",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "year",
+          "label": "År",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "slug": "city",
+          "label": "Sted / by",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "dates",
+          "label": "Dato",
+          "type": "string"
+        },
+        {
+          "slug": "host",
+          "label": "Vertskap",
+          "type": "string",
+          "searchable": true
+        },
+        {
+          "slug": "chair",
+          "label": "Konferanseleder",
+          "type": "string"
+        },
+        {
+          "slug": "registration_status",
+          "label": "Program og påmelding",
+          "type": "string"
+        },
+        {
+          "slug": "featured",
+          "label": "Fremhevet som neste konferanse",
+          "type": "boolean"
+        },
+        {
+          "slug": "summary",
+          "label": "Sammendrag",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "content",
+          "label": "Innhold",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "external_url",
+          "label": "Ekstern lenke (valgfri)",
+          "type": "url"
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "name": "primary",
+      "label": "Hovedmeny",
+      "items": [
+        { "type": "custom", "label": "Om oss", "url": "/#om-oss" },
+        { "type": "custom", "label": "Oppdrag", "url": "/#mandat" },
+        { "type": "custom", "label": "Nettverkskonferanser", "url": "/#konferanse" },
+        { "type": "custom", "label": "Kontakt oss", "url": "/#kontakt" }
+      ]
+    },
+    {
+      "name": "footer_links",
+      "label": "Footer-lenker",
+      "items": [
+        { "type": "custom", "label": "Historie", "url": "/historie" },
+        { "type": "custom", "label": "Vedtekter", "url": "/vedtekter" },
+        { "type": "custom", "label": "Mandat", "url": "/mandat" },
+        { "type": "custom", "label": "Personvernerklæring", "url": "/personvern" }
+      ]
+    }
+  ],
+  "content": {
+    "conferences": [
+      {
+        "id": "conf-2027",
+        "slug": "nettverkskonferansen-2027",
+        "status": "published",
+        "data": {
+          "title": "Nettverkskonferansen 2027",
+          "year": 2027,
+          "city": "Trondheim",
+          "dates": "26.–27. mai 2027",
+          "host": "St. Olavs hospital",
+          "chair": "Stine Gundrosen",
+          "registration_status": "Kommer utover høsten",
+          "featured": true,
+          "summary": "26. og 27. mai 2027 på St. Olavs hospital. Stine Gundrosen (NTNU/St Olavs) leder konferansen. Program og påmelding kommer fortløpende utover høsten.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Nettverkskonferansen 2027 arrangeres i Trondheim 26.–27. mai 2027 med St. Olavs hospital som vertskap."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Konferansen samler deltakere fra alle fire søyler – spesialisthelsetjeneste og prehospital tjeneste, primærhelsetjenesten, utdanningssektoren og øvrige miljøer – til erfaringsutveksling og nettverksbygging."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Konferanseleder er Stine Gundrosen (NTNU / St. Olavs hospital). Program og påmelding publiseres fortløpende utover høsten."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "conf-2026",
+        "slug": "nettverkskonferansen-2026",
+        "status": "published",
+        "data": {
+          "title": "Nettverkskonferansen 2026",
+          "year": 2026,
+          "city": "Bodø",
+          "host": "Nord universitet / Nordlandssykehuset",
+          "featured": false,
+          "summary": "Arrangert i Bodø i samarbeid mellom Nord universitet og Nordlandssykehuset.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Nettverkskonferansen 2026 ble arrangert i Bodø med Nord universitet og Nordlandssykehuset som vertskap."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "conf-2025",
+        "slug": "nettverkskonferansen-2025",
+        "status": "published",
+        "data": {
+          "title": "Nettverkskonferansen 2025",
+          "year": 2025,
+          "city": "Hamar",
+          "host": "INN",
+          "featured": false,
+          "summary": "Arrangert på Hamar med INN som vertskap.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Nettverkskonferansen 2025 ble arrangert på Hamar med Høgskolen/Universitetet i Innlandet (INN) som vertskap."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "conf-2024",
+        "slug": "nettverkskonferansen-2024",
+        "status": "published",
+        "data": {
+          "title": "Nettverkskonferansen 2024",
+          "year": 2024,
+          "city": "Bergen",
+          "host": "UiB",
+          "featured": false,
+          "summary": "Arrangert i Bergen med Universitetet i Bergen (UiB) som vertskap.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Nettverkskonferansen 2024 ble arrangert i Bergen med Universitetet i Bergen (UiB) som vertskap."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "conf-2023",
+        "slug": "nettverkskonferansen-2023",
+        "status": "published",
+        "data": {
+          "title": "Nettverkskonferansen 2023",
+          "year": 2023,
+          "city": "Trondheim",
+          "host": "NTNU",
+          "featured": false,
+          "summary": "Arrangert i Trondheim med NTNU som vertskap.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Nettverkskonferansen 2023 ble arrangert i Trondheim med NTNU som vertskap."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "conf-2022",
+        "slug": "nettverkskonferansen-2022",
+        "status": "published",
+        "data": {
+          "title": "Nettverkskonferansen 2022",
+          "year": 2022,
+          "city": "Alta",
+          "host": "UNN",
+          "featured": false,
+          "summary": "Arrangert i Alta med Universitetssykehuset Nord-Norge (UNN) som vertskap.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Nettverkskonferansen 2022 ble arrangert i Alta med Universitetssykehuset Nord-Norge (UNN) som vertskap."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "pages": [
+      {
+        "id": "page-om-oss",
+        "slug": "om-oss",
+        "status": "published",
+        "data": {
+          "title": "Om oss",
+          "kicker": "Styringsgruppen",
+          "lead": "MedSimNorge er navnet på styringsgruppen for det nasjonale nettverket for simulering i helsetjenesten.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Nettverket kobler sammen miljøer som bruker simuleringsbasert læring på tvers av spesialisthelsetjeneste og prehospital tjeneste, primærhelsetjenesten, universiteter og høgskoler samt øvrige aktører."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "MedSimNorge er et ideelt, uformelt nettverk. For generelle spørsmål om simulering som metode, artikkeltips eller lokale kurs henvises det til de regionale nettverkene eller den enkelte simuleringsenheten."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Leder av styringsgruppen er Hilde Stuedahl Mohn (hilde.stuedahl.mohn@stolav.no)."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-historie",
+        "slug": "historie",
+        "status": "published",
+        "data": {
+          "title": "Historie",
+          "kicker": "Bakgrunn",
+          "lead": "Fra en nasjonal arbeidsgruppe i 2012 til et etablert nettverk med årlig konferanse.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "I 2012 ble det opprettet en arbeidsgruppe med representanter fra de fire regionale helseforetakene samt universiteter og høgskoler."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "I 2016 ble den første nasjonale nettverkskonferansen arrangert på Akershus universitetssykehus (Ahus), og MedSimNorge ble etablert som et nasjonalt nettverk."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "I dag arrangeres nettverkskonferansen og årsmøtet årlig, med vertskap som rullerer mellom landets regioner."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-mandat",
+        "slug": "mandat",
+        "status": "published",
+        "data": {
+          "title": "Mandat",
+          "kicker": "Oppdrag",
+          "lead": "MedSimNorge skal styrke integreringen av simulering i helsetjenesten og utdanningene.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Styringsgruppen skal støtte og legge til rette for en årlig nettverkskonferanse og årsmøte som treffer alle fire søyler."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Gruppen skal holde seg orientert om aktivitet innenfor hver søyle, drifte nettsiden med informasjon om konferansen og nettverket, og bidra til evaluering, standardisering og sertifisering der det er hensiktsmessig."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-vedtekter",
+        "slug": "vedtekter",
+        "status": "published",
+        "data": {
+          "title": "Vedtekter",
+          "kicker": "Styring",
+          "lead": "Rammer og organisering for det nasjonale simuleringsnettverket MedSimNorge.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Vedtekter for MedSimNorge legges inn og vedlikeholdes direkte via EmDash CMS."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-personvern",
+        "slug": "personvern",
+        "status": "published",
+        "data": {
+          "title": "Personvernerklæring",
+          "kicker": "Personvern",
+          "lead": "Informasjon om hvordan MedSimNorge behandler personopplysninger på nettstedet.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Nettstedet er en informasjonsside for det nasjonale nettverket MedSimNorge. Fullstendig personvernerklæring vedlikeholdes via EmDash CMS."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

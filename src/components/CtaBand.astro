@@ -1,0 +1,24 @@
+---
+import type { ConferenceItem } from "../data/site";
+
+interface Props {
+  conference: ConferenceItem;
+}
+
+const { conference } = Astro.props;
+---
+
+<div class="container">
+  <section class="cta-band">
+    <div>
+      <h2>Følg med på neste samling</h2>
+      <p>
+        {conference.title} avholdes i {conference.city} {conference.dates}. Program og påmelding
+        publiseres fortløpende.
+      </p>
+    </div>
+    <a class="btn btn-light" href={`/nettverkskonferanser/${conference.slug}`}>
+      Til konferansesiden
+    </a>
+  </section>
+</div>

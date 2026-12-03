@@ -1,0 +1,49 @@
+---
+import type { ConferenceItem } from "../data/site";
+
+interface Props {
+  featured: ConferenceItem;
+  past: ConferenceItem[];
+}
+
+const { featured, past } = Astro.props;
+---
+
+<section class="section" id="konferanse">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Nettverkskonferanser</span>
+      <h2>Årets viktigste møteplass</h2>
+      <p>
+        Konferansen samler de fire søylene til nettverksbygging og erfaringsutveksling.
+        Arrangørjobben går på rundgang mellom regionene.
+      </p>
+    </div>
+    <div class="conf-grid">
+      <div class="conf-panel">
+        <h3>{featured.year} · {featured.city}</h3>
+        <p>{featured.summary}</p>
+        <a class="btn btn-primary" href={`/nettverkskonferanser/${featured.slug}`}>
+          Se konferansesiden
+        </a>
+      </div>
+      <div class="conf-panel">
+        <h3>Tidligere konferanser</h3>
+        <p>Et utvalg av de seneste samlingene.</p>
+        <ul class="year-list">
+          {
+            past.map((item) => (
+              <li>
+                <span class="year">{item.year}</span>
+                <span>
+                  <a href={`/nettverkskonferanser/${item.slug}`}>{item.city}</a>
+                  {item.host && <small>{item.host}</small>}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

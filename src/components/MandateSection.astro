@@ -1,0 +1,29 @@
+---
+import { MANDATE_ITEMS } from "../data/site";
+---
+
+<section class="section mandate" id="mandat">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Oppdrag</span>
+      <h2>Det vi skal bidra med</h2>
+      <p>
+        Fra mandatet: MedSimNorge skal styrke integreringen av simulering i helsetjenesten og
+        utdanningene – gjennom nettverksbygging og erfaringsutveksling.
+      </p>
+    </div>
+    <div class="mandate-grid">
+      {
+        MANDATE_ITEMS.map((item) => (
+          <div class="mandate-item">
+            <span class="check">✓</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

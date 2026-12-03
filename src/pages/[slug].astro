@@ -1,0 +1,61 @@
+---
+import { decodeSlug, getSeoMeta } from "emdash";
+import { PortableText } from "emdash/ui";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PAGES_FALLBACK, SITE_DEFAULTS } from "../data/site";
+import { safeGetPageEntry } from "../utils/emdash";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) {
+  return Astro.rewrite("/404");
+}
+
+const entry = await safeGetPageEntry(Astro, slug);
+const fallback = PAGES_FALLBACK[slug];
+
+if (!entry && !fallback) {
+  return Astro.rewrite("/404");
+}
+
+const title = entry ? entry.data.title : fallback!.title;
+const kicker = entry ? (entry.data.kicker ?? "MedSimNorge") : fallback!.kicker;
+const lead = entry ? entry.data.lead : fallback!.lead;
+
+const seo = entry
+  ? getSeoMeta(entry, {
+      siteTitle: SITE_DEFAULTS.title,
+      siteUrl: Astro.url.origin,
+      path: Astro.url.pathname.replace(/\/$/, ""),
+    })
+  : null;
+---
+
+<BaseLayout
+  title={seo?.title ?? `${title} – ${SITE_DEFAULTS.title}`}
+  description={seo?.description ?? lead ?? SITE_DEFAULTS.description}
+  canonical={seo?.canonical}
+  content={entry ? { collection: "pages", id: entry.data.id, slug } : undefined}
+>
+  <section class="page-hero">
+    <div class="container">
+      <a class="back-link" href="/">← Tilbake til forsiden</a>
+      <span class="eyebrow">{kicker}</span>
+      {entry ? <h1 {...entry.edit.title}>{title}</h1> : <h1>{title}</h1>}
+      {lead && <p class="lead">{lead}</p>}
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container">
+      <article class="prose">
+        {
+          entry?.data.content && entry.data.content.length > 0 ? (
+            <PortableText value={entry.data.content} />
+          ) : (
+            (fallback?.paragraphs ?? []).map((paragraph) => <p>{paragraph}</p>)
+          )
+        }
+      </article>
+    </div>
+  </section>
+</BaseLayout>

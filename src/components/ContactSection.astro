@@ -1,0 +1,36 @@
+---
+import { CONTACT_INFO } from "../data/site";
+---
+
+<section class="section" id="kontakt">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Kontakt oss</span>
+      <h2>Slik når du styringsgruppen</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <p>
+          Bruk e-postadressene som er oppgitt på siden{" "}
+          <a class="inline-link" href="/om-oss">Om oss</a>. Da når du den til enhver tid sittende
+          styringsgruppen og kan stille spørsmål eller melde inn saker.
+        </p>
+        <p>
+          Vi har dessverre ikke mulighet til å svare på generelle spørsmål om simulering som
+          metode, artikkeltips eller liknende. Slike henvendelser henvises til de regionale
+          nettverkene – ett i hvert regionale helseforetak – eller til den enkelte
+          simuleringsenheten.
+        </p>
+        <a class="btn btn-outline" href="/om-oss">Se kontaktinformasjon på Om oss</a>
+      </div>
+      <aside class="contact-card">
+        <h3>Leder av MedSimNorge</h3>
+        <p>{CONTACT_INFO.leaderName}</p>
+        <p>{CONTACT_INFO.leaderRole}</p>
+        <a href={`mailto:${CONTACT_INFO.leaderEmail}`}>{CONTACT_INFO.leaderEmail}</a>
+        <div class="divider"></div>
+        <p class="contact-note">Øvrige medlemmer og varamedlemmer finnes på <a href="/om-oss">Om oss</a>.</p>
+      </aside>
+    </div>
+  </div>
+</section>

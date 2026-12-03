@@ -1,0 +1,84 @@
+---
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import {
+  FOOTER_LINKS_FALLBACK,
+  PRIMARY_NAV_FALLBACK,
+  SITE_DEFAULTS,
+} from "../data/site";
+import { safeGetMenu, safeGetSiteSettings } from "../utils/emdash";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string | null;
+  content?: { collection: string; id: string; slug?: string | null };
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  title = SITE_DEFAULTS.fullTitle,
+  description = SITE_DEFAULTS.description,
+  canonical,
+  content,
+  ctaLabel = "Konferansen 2027",
+  ctaHref = "/#konferanse",
+} = Astro.props;
+
+const [settings, primaryNav, footerLinks] = await Promise.all([
+  safeGetSiteSettings(Astro),
+  safeGetMenu(Astro, "primary", PRIMARY_NAV_FALLBACK),
+  safeGetMenu(Astro, "footer_links", FOOTER_LINKS_FALLBACK),
+]);
+
+const siteTitle = settings?.title ?? SITE_DEFAULTS.title;
+
+const pageCtx = createPublicPageContext({
+  Astro,
+  kind: content ? "content" : "custom",
+  pageType: "website",
+  title,
+  pageTitle: title,
+  description,
+  canonical: canonical ?? `${Astro.url.origin}${Astro.url.pathname}`,
+  content,
+  siteName: siteTitle,
+});
+---
+
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/assets/logo_ikon.svg" type="image/svg+xml" />
+    <EmDashHead page={pageCtx} />
+  </head>
+  <body>
+    <EmDashBodyStart page={pageCtx} />
+    <SiteHeader
+      navItems={primaryNav}
+      brandAlt={SITE_DEFAULTS.brandAlt}
+      ctaLabel={ctaLabel}
+      ctaHref={ctaHref}
+    />
+
+    <main id="top">
+      <slot />
+    </main>
+
+    <SiteFooter
+      navItems={primaryNav}
+      linkItems={footerLinks}
+      brandAlt={SITE_DEFAULTS.brandAlt}
+      description={SITE_DEFAULTS.footerDescription}
+    />
+    <EmDashBodyEnd page={pageCtx} />
+  </body>
+</html>

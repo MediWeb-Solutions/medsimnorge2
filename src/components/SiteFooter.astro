@@ -1,0 +1,61 @@
+---
+import type { NavLink } from "../data/site";
+
+interface Props {
+  navItems: NavLink[];
+  linkItems: NavLink[];
+  brandAlt: string;
+  description: string;
+}
+
+const { navItems, linkItems, brandAlt, description } = Astro.props;
+const currentYear = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img src="/assets/logowosubtext.png" alt={brandAlt} />
+        <p>{description}</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasjon</h4>
+        {
+          navItems.map((item) => (
+            <a
+              href={item.url}
+              target={item.target}
+              rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </div>
+      <div class="footer-col">
+        <h4>Lenker</h4>
+        {
+          linkItems.map((item) => (
+            <a
+              href={item.url}
+              target={item.target}
+              rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; {currentYear} MedSimNorge.</span>
+      <span>
+        Hjemmeside av{" "}
+        <a href="https://mediweb.no" target="_blank" rel="noopener">
+          MediWeb Solutions
+        </a>
+      </span>
+    </div>
+  </div>
+</footer>

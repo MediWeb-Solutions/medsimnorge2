@@ -1,0 +1,67 @@
+---
+import type { NavLink } from "../data/site";
+
+interface Props {
+  navItems: NavLink[];
+  brandAlt: string;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+const { navItems, brandAlt, ctaLabel, ctaHref } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/#top" aria-label="Til toppen av siden">
+      <img src="/assets/logowosubtext.png" alt={brandAlt} />
+    </a>
+    <nav class="nav" id="mainnav" aria-label="Hovedmeny">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.url}
+            target={item.target}
+            rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="mainnav"
+    >
+      Meny
+    </button>
+    <a class="btn btn-primary" href={ctaHref}>{ctaLabel}</a>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const nav = document.getElementById("mainnav");
+
+  if (toggle && nav) {
+    const closeMenu = () => {
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "Meny";
+    };
+
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "Lukk" : "Meny";
+    });
+
+    nav.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) {
+        closeMenu();
+      }
+    });
+  }
+</script>
