@@ -20,4 +20,5 @@ export default defineConfig({
 		}),
 	],
 	devToolbar: { enabled: false },
+	server: { port: 4321, strictPort: true },
 });

@@ -7,7 +7,7 @@ Astro-nettsted for **MedSimNorge** – Styringsgruppen for det nasjonale nettver
 - `src/pages/` – Astro-sider (`index.astro`, `[slug].astro`, `nettverkskonferanser/[slug].astro`, `404.astro`)
 - `src/layouts/BaseLayout.astro` – Hovedlayout med EmDash-integrasjon og ekstern CSS
 - `src/components/` – Seksjonskomponenter (`SiteHeader`, `HeroSection`, `WaveDivider`, `PillarsSection`, `MandateSection`, `ConferencesSection`, `HistorySection`, `ContactSection`, `CtaBand`, `SiteFooter`)
-- `src/styles/global.css` – All CSS samlet i ekstern stilfil
+- `src/styles/global.css` – CSS samlet i ekstern stilfil
 - `src/data/site.ts` – Standardinnhold og fallback-data før CMS-databasen er seedet
 - `src/utils/emdash.ts` – Hjelpefunksjoner mot EmDash med sikker fallback
 - `src/live.config.ts` – EmDash Live Content Collections-oppsett
@@ -40,6 +40,8 @@ Astro-nettsted for **MedSimNorge** – Styringsgruppen for det nasjonale nettver
 
    - Nettsiden er tilgjengelig på `http://localhost:4321`
    - EmDash CMS-admin er tilgjengelig på `http://localhost:4321/_emdash/admin`
+
+   Utviklingsserveren bruker fast port `4321`, som må samsvare med `EMDASH_SITE_URL` i `.env`. Hvis porten er opptatt, stopp prosessen som bruker den før du starter serveren på nytt.
 
    Ved første forespørsel kjører EmDash migreringer og seeder databasen fra `seed/seed.json` når databasen er tom.
 
