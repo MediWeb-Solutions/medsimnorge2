@@ -18,16 +18,16 @@
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.10",
     "@astrojs/react": "^7.1.9",
-    "@emdash-cms/cloudflare": "^1.7.0",
+    "@emdash-cms/cloudflare": "^1.7.1",
     "astro": "^7.4.14",
-    "emdash": "^1.7.0",
+    "emdash": "^1.7.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@cloudflare/workers-types": "^5.20261201.1",
+    "@cloudflare/workers-types": "^5.20261203.1",
     "typescript": "^5.9.3",
-    "wrangler": "^4.170.0"
+    "wrangler": "^4.171.1"
   }
 }
