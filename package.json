@@ -16,18 +16,18 @@
     "cf:typegen": "wrangler types"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.10",
-    "@astrojs/react": "^7.1.9",
+    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/react": "^7.1.10",
     "@emdash-cms/cloudflare": "^1.7.1",
-    "astro": "^7.4.14",
+    "astro": "^7.5.1",
     "emdash": "^1.7.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@cloudflare/workers-types": "^5.20261203.1",
+    "@cloudflare/workers-types": "^5.20261209.1",
     "typescript": "^5.9.3",
-    "wrangler": "^4.171.1"
+    "wrangler": "^4.173.1"
   }
 }
