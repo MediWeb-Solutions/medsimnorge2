@@ -12,7 +12,7 @@ Astro-nettsted for **MedSimNorge** – Styringsgruppen for det nasjonale nettver
 - `src/utils/emdash.ts` – Hjelpefunksjoner mot EmDash med sikker fallback
 - `src/live.config.ts` – EmDash Live Content Collections-oppsett
 - `src/worker.ts` – Cloudflare Workers entrypoint for EmDash
-- `seed/seed.json` – Skjema og startinnhold for EmDash (`pages`, `conferences`, `menus`, `settings`)
+- `seed/seed.json` – Skjema og startinnhold for EmDash (`pages`, `conferences`, `team_members`, `menus`, `settings`)
 - `public/assets/` – Logoer og ikoner
 - `wrangler.jsonc` – Cloudflare Workers-, D1- og R2-konfigurasjon
 
@@ -43,7 +43,7 @@ Astro-nettsted for **MedSimNorge** – Styringsgruppen for det nasjonale nettver
 
    Utviklingsserveren bruker fast port `4321`, som må samsvare med `EMDASH_SITE_URL` i `.env`. Hvis porten er opptatt, stopp prosessen som bruker den før du starter serveren på nytt.
 
-   Ved første forespørsel kjører EmDash migreringer og seeder databasen fra `seed/seed.json` når databasen er tom.
+   Ved første forespørsel kjører EmDash migreringer og seeder databasen fra `seed/seed.json` når databasen er tom. Teamlisten på `/om-oss` ligger i `team_members`-samlingen; et lokalt roster vises fram til samlingen har publiserte medlemmer. Seed-filen kjøres ikke automatisk på nytt for databaser som allerede er initialisert, så slike databaser må få den nye samlingen og medlemmene lagt inn separat i EmDash.
 
 ## Bygg og typesjekk
 

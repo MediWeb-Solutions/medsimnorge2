@@ -5,8 +5,17 @@ import {
   getMenuWithCacheHint,
   getSiteSettingsWithCacheHint,
 } from "emdash";
-import type { ConferenceItem, NavLink } from "../data/site";
-import { CONFERENCES_FALLBACK } from "../data/site";
+import type { ImageValue } from "emdash";
+import type { ConferenceItem, NavLink, TeamMember } from "../data/site";
+import { CONFERENCES_FALLBACK, TEAM_FALLBACK } from "../data/site";
+
+interface TeamMemberRecord {
+  name?: string;
+  role?: string;
+  position?: string;
+  portrait?: ImageValue;
+  sort_order?: number;
+}
 
 function setCacheHint(Astro: Pick<APIContext, "cache">, cacheHint: unknown) {
   if (Astro.cache?.enabled && cacheHint) {
@@ -82,6 +91,53 @@ export async function safeGetConferences(Astro: Pick<APIContext, "cache">): Prom
 
   const [featured, ...past] = CONFERENCES_FALLBACK;
   return { featured, past };
+}
+
+export async function safeGetTeamMembers(
+  Astro: Pick<APIContext, "cache">,
+): Promise<TeamMember[]> {
+  try {
+    const result = await getEmDashCollection<"team_members", TeamMemberRecord>(
+      "team_members",
+      {
+        status: "published",
+        orderBy: { sort_order: "asc" },
+        limit: 20,
+      },
+    );
+    setCacheHint(Astro, result.cacheHint);
+
+    if (result.error) {
+      console.error("Failed to load team members from EmDash; using the bundled roster.", result.error);
+      return TEAM_FALLBACK;
+    }
+
+    const mapped = result.entries.flatMap((entry): TeamMember[] => {
+      const fallback = TEAM_FALLBACK.find((member) => member.id === entry.id);
+      const name = entry.data.name?.trim();
+      const portrait = entry.data.portrait ?? fallback?.portrait;
+
+      if (!name || !portrait) {
+        console.error(`Skipping incomplete team member entry "${entry.id}".`);
+        return [];
+      }
+
+      return [
+        {
+          id: entry.id,
+          name,
+          role: entry.data.role?.trim() || "Styringsgruppemedlem",
+          position: entry.data.position?.trim() ?? "",
+          portrait,
+        },
+      ];
+    });
+
+    return mapped.length > 0 ? mapped : TEAM_FALLBACK;
+  } catch (error) {
+    console.error("Failed to load team members from EmDash; using the bundled roster.", error);
+    return TEAM_FALLBACK;
+  }
 }
 
 export async function safeGetPageEntry(Astro: Pick<APIContext, "cache">, slug: string) {

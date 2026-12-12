@@ -115,6 +115,48 @@
           "type": "url"
         }
       ]
+    },
+    {
+      "slug": "team_members",
+      "label": "Styringsgruppen",
+      "labelSingular": "Medlem",
+      "hidden": false,
+      "routable": false,
+      "sortOrder": 3,
+      "titleField": "name",
+      "fields": [
+        {
+          "slug": "name",
+          "label": "Navn",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "role",
+          "label": "Rolle i styringsgruppen",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "position",
+          "label": "Stilling og tilknytning",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "portrait",
+          "label": "Portrett",
+          "type": "image",
+          "required": true
+        },
+        {
+          "slug": "sort_order",
+          "label": "Rekkefølge",
+          "type": "integer",
+          "required": true
+        }
+      ]
     }
   ],
   "menus": [
@@ -312,6 +354,170 @@
               ]
             }
           ]
+        }
+      }
+    ],
+    "team_members": [
+      {
+        "id": "member-hilde-stuedahl-mohn",
+        "slug": "hilde-stuedahl-mohn",
+        "status": "published",
+        "data": {
+          "name": "Hilde Stuedahl Mohn",
+          "role": "Leder av MedSimNorge",
+          "position": "Intensivsykepleier · Seksjonsleder ved Medisinsk Simulatorsenter og universitetslektor ved NTNU · St. Olavs hospital",
+          "portrait": {
+            "$media": {
+              "url": "https://medsimnorge.no/assets/ac8b28d0-adbe-4556-b1a1-4c6a398ff647",
+              "alt": "Portrett av Hilde Stuedahl Mohn",
+              "filename": "hilde-stuedahl-mohn.jpg"
+            }
+          },
+          "sort_order": 1
+        }
+      },
+      {
+        "id": "member-ingunn-almli-overeng",
+        "slug": "ingunn-almli-overeng",
+        "status": "published",
+        "data": {
+          "name": "Ingunn Almli Øvereng",
+          "role": "Varamedlem",
+          "position": "HF-koordinator · Helse Nord-Trøndelag HF",
+          "portrait": {
+            "$media": {
+              "url": "https://medsimnorge.no/assets/4b517a54-b3ad-48ed-901d-e5f718270061",
+              "alt": "Portrett av Ingunn Almli Øvereng",
+              "filename": "ingunn-almli-overeng.jpg"
+            }
+          },
+          "sort_order": 2
+        }
+      },
+      {
+        "id": "member-guttorm-brattebo",
+        "slug": "guttorm-brattebo",
+        "status": "published",
+        "data": {
+          "name": "Guttorm Brattebø",
+          "role": "Styringsgruppemedlem",
+          "position": "Seksjonsoverlege og leder for KoKom, Kirurgisk serviceklinikk, Haukeland universitetssjukehus · Professor II, Universitetet i Bergen",
+          "portrait": {
+            "$media": {
+              "url": "https://medsimnorge.no/assets/eedd87fd-6354-434e-a3d9-85933b0c3529",
+              "alt": "Portrett av Guttorm Brattebø",
+              "filename": "guttorm-brattebo.jpg"
+            }
+          },
+          "sort_order": 3
+        }
+      },
+      {
+        "id": "member-kristoffer-oksenvag-sand",
+        "slug": "kristoffer-oksenvag-sand",
+        "status": "published",
+        "data": {
+          "name": "Kristoffer Øksenvåg Sand",
+          "role": "Varamedlem",
+          "position": "Førsteamanuensis · Institutt for helsevitenskap i Ålesund, NTNU",
+          "portrait": {
+            "$media": {
+              "url": "https://medsimnorge.no/assets/2c28e544-bac0-4068-83e0-48129aafa0be",
+              "alt": "Portrett av Kristoffer Øksenvåg Sand",
+              "filename": "kristoffer-oksenvag-sand.jpg"
+            }
+          },
+          "sort_order": 4
+        }
+      },
+      {
+        "id": "member-mette-sophie-klev",
+        "slug": "mette-sophie-klev",
+        "status": "published",
+        "data": {
+          "name": "Mette Sophie Klev",
+          "role": "Styringsgruppemedlem",
+          "position": "Primær fagrådgiver · USHT Oslo",
+          "portrait": {
+            "$media": {
+              "url": "https://medsimnorge.no/assets/a63d4f71-0e90-4b5b-9f94-8a0f5174f5ca",
+              "alt": "Portrett av Mette Sophie Klev",
+              "filename": "mette-sophie-klev.jpg"
+            }
+          },
+          "sort_order": 5
+        }
+      },
+      {
+        "id": "member-richard-hardeland-skara",
+        "slug": "richard-hardeland-skara",
+        "status": "published",
+        "data": {
+          "name": "Richard Hardeland Skåra",
+          "role": "Varamedlem",
+          "position": "Primær simkoordinator · USHT Agder",
+          "portrait": {
+            "$media": {
+              "url": "https://medsimnorge.no/assets/4c01bc2b-5002-4c56-9c18-2325bf5f5c41",
+              "alt": "Portrett av Richard Hardeland Skåra",
+              "filename": "richard-hardeland-skara.jpg"
+            }
+          },
+          "sort_order": 6
+        }
+      },
+      {
+        "id": "member-geir-joran-sara",
+        "slug": "geir-joran-sara",
+        "status": "published",
+        "data": {
+          "name": "Geir Jøran Sara",
+          "role": "Styringsgruppemedlem",
+          "position": "Ambulansefagarbeider ved Finnmarkssykehuset, Alta bilambulanse · Første-BEST-veileder",
+          "portrait": {
+            "$media": {
+              "url": "https://medsimnorge.no/assets/2870ffc1-29ad-4698-b0bf-3ea9a3b703fb",
+              "alt": "Portrett av Geir Jøran Sara",
+              "filename": "geir-joran-sara.jpg"
+            }
+          },
+          "sort_order": 7
+        }
+      },
+      {
+        "id": "member-stine-gundrosen",
+        "slug": "stine-gundrosen",
+        "status": "published",
+        "data": {
+          "name": "Stine Gundrosen",
+          "role": "Leder for Nettverkskonferansen 2027",
+          "position": "Intensivsykepleier, PhD · Avdelingssjef ved Medisinsk Simulatorsenter · St. Olavs hospital",
+          "portrait": {
+            "$media": {
+              "url": "https://medsimnorge.no/assets/62526094-7773-4f9c-b836-ae82888ebf26",
+              "alt": "Portrett av Stine Gundrosen",
+              "filename": "stine-gundrosen.jpg"
+            }
+          },
+          "sort_order": 8
+        }
+      },
+      {
+        "id": "member-hakon-tronnes",
+        "slug": "hakon-tronnes",
+        "status": "published",
+        "data": {
+          "name": "Håkon Trønnes",
+          "role": "Styringsgruppemedlem",
+          "position": "Anestesilege og webredaktør for MedSimNorge · Helse Nord-Trøndelag og MediWeb Solutions",
+          "portrait": {
+            "$media": {
+              "url": "https://medsimnorge.no/assets/4affa248-8780-4def-a117-3d9e91c6c4db",
+              "alt": "Portrett av Håkon Trønnes",
+              "filename": "hakon-tronnes.jpg"
+            }
+          },
+          "sort_order": 9
         }
       }
     ],

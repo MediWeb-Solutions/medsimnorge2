@@ -1,9 +1,9 @@
 ---
 import { decodeSlug, getSeoMeta } from "emdash";
-import { PortableText } from "emdash/ui";
+import { Image, PortableText } from "emdash/ui";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { PAGES_FALLBACK, SITE_DEFAULTS } from "../data/site";
-import { safeGetPageEntry } from "../utils/emdash";
+import { safeGetPageEntry, safeGetTeamMembers } from "../utils/emdash";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) {
@@ -12,6 +12,7 @@ if (!slug) {
 
 const entry = await safeGetPageEntry(Astro, slug);
 const fallback = PAGES_FALLBACK[slug];
+const teamMembers = slug === "om-oss" ? await safeGetTeamMembers(Astro) : [];
 
 if (!entry && !fallback) {
   return Astro.rewrite("/404");
@@ -57,4 +58,33 @@ const seo = entry
       </article>
     </div>
   </section>
+
+  {
+    slug === "om-oss" && teamMembers.length > 0 && (
+      <section class="team-section" aria-labelledby="team-heading">
+        <div class="container">
+          <div class="team-section__heading">
+            <p class="kicker">MedSimNorge</p>
+            <h2 id="team-heading">Styringsgruppen</h2>
+          </div>
+          <div class="team-grid">
+            {teamMembers.map((member) => (
+              <article class="team-card">
+                <Image
+                  image={member.portrait}
+                  alt={`Portrett av ${member.name}`}
+                  class="team-card__image"
+                />
+                <div class="team-card__body">
+                  <p class="team-card__role">{member.role}</p>
+                  <h3>{member.name}</h3>
+                  {member.position && <p class="team-card__position">{member.position}</p>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>

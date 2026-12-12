@@ -1,7 +1,17 @@
+import type { ImageValue } from "emdash";
+
 export interface NavLink {
   label: string;
   url: string;
   target?: string;
+}
+
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  position: string;
+  portrait: ImageValue | string;
 }
 
 export interface ConferenceItem {
@@ -188,6 +198,78 @@ export const CONFERENCES_FALLBACK: ConferenceItem[] = [
   },
 ];
 
+export const TEAM_FALLBACK: TeamMember[] = [
+  {
+    id: "member-hilde-stuedahl-mohn",
+    name: "Hilde Stuedahl Mohn",
+    role: "Leder av MedSimNorge",
+    position:
+      "Intensivsykepleier · Seksjonsleder ved Medisinsk Simulatorsenter og universitetslektor ved NTNU · St. Olavs hospital",
+    portrait: "/assets/team/hilde-stuedahl-mohn.webp",
+  },
+  {
+    id: "member-ingunn-almli-overeng",
+    name: "Ingunn Almli Øvereng",
+    role: "Varamedlem",
+    position: "HF-koordinator · Helse Nord-Trøndelag HF",
+    portrait: "/assets/team/ingunn-almli-overeng.webp",
+  },
+  {
+    id: "member-guttorm-brattebo",
+    name: "Guttorm Brattebø",
+    role: "Styringsgruppemedlem",
+    position:
+      "Seksjonsoverlege og leder for KoKom, Kirurgisk serviceklinikk, Haukeland universitetssjukehus · Professor II, Universitetet i Bergen",
+    portrait: "/assets/team/guttorm-brattebo.webp",
+  },
+  {
+    id: "member-kristoffer-oksenvag-sand",
+    name: "Kristoffer Øksenvåg Sand",
+    role: "Varamedlem",
+    position:
+      "Førsteamanuensis · Institutt for helsevitenskap i Ålesund, NTNU",
+    portrait: "/assets/team/kristoffer-oksenvag-sand.webp",
+  },
+  {
+    id: "member-mette-sophie-klev",
+    name: "Mette Sophie Klev",
+    role: "Styringsgruppemedlem",
+    position: "Primær fagrådgiver · USHT Oslo",
+    portrait: "/assets/team/mette-sophie-klev.webp",
+  },
+  {
+    id: "member-richard-hardeland-skara",
+    name: "Richard Hardeland Skåra",
+    role: "Varamedlem",
+    position: "Primær simkoordinator · USHT Agder",
+    portrait: "/assets/team/richard-hardeland-skara.webp",
+  },
+  {
+    id: "member-geir-joran-sara",
+    name: "Geir Jøran Sara",
+    role: "Styringsgruppemedlem",
+    position:
+      "Ambulansefagarbeider ved Finnmarkssykehuset, Alta bilambulanse · Første-BEST-veileder",
+    portrait: "/assets/team/geir-joran-sara.webp",
+  },
+  {
+    id: "member-stine-gundrosen",
+    name: "Stine Gundrosen",
+    role: "Leder for Nettverkskonferansen 2027",
+    position:
+      "Intensivsykepleier, PhD · Avdelingssjef ved Medisinsk Simulatorsenter · St. Olavs hospital",
+    portrait: "/assets/team/stine-gundrosen.webp",
+  },
+  {
+    id: "member-hakon-tronnes",
+    name: "Håkon Trønnes",
+    role: "Styringsgruppemedlem",
+    position:
+      "Anestesilege og webredaktør for MedSimNorge · Helse Nord-Trøndelag og MediWeb Solutions",
+    portrait: "/assets/team/hakon-tronnes.webp",
+  },
+];
+
 export const PAGES_FALLBACK: Record<string, PageContentFallback> = {
   "om-oss": {
     slug: "om-oss",
@@ -197,7 +279,6 @@ export const PAGES_FALLBACK: Record<string, PageContentFallback> = {
     paragraphs: [
       "Nettverket kobler sammen miljøer som bruker simuleringsbasert læring på tvers av spesialisthelsetjeneste og prehospital tjeneste, primærhelsetjenesten, universiteter og høgskoler samt øvrige aktører.",
       "MedSimNorge er et ideelt, uformelt nettverk. For generelle spørsmål om simulering som metode, artikkeltips eller lokale kurs henvises det til de regionale nettverkene eller den enkelte simuleringsenheten.",
-      "Leder av styringsgruppen er Hilde Stuedahl Mohn (hilde.stuedahl.mohn@stolav.no). Denne siden redigeres videre via EmDash CMS når styringsgruppens medlemmer oppdateres.",
     ],
   },
   historie: {
